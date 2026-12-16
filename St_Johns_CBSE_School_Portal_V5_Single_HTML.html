@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101b3f">
+<title>St. Johns CBSE School | Learning Portal</title>
+<style>
+:root{--navy:#101b3f;--blue:#3157d5;--sky:#eaf0ff;--ink:#17213c;--muted:#66718d;--line:#e4e9f4;--white:#fff;--green:#16845b;--red:#c43e50}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:#f4f6fc;color:var(--ink)}
+header{background:linear-gradient(120deg,#101b3f,#253f91);color:white;padding:22px max(20px,calc((100% - 1160px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:13px}.crest{width:48px;height:48px;border-radius:15px;background:#fff;color:#203a88;display:grid;place-items:center;font-weight:900;font-size:19px}.brand h1{font-size:clamp(19px,3vw,26px);margin:0}.brand p{margin:4px 0 0;color:#cbd6ff;font-size:12px;letter-spacing:1.5px;text-transform:uppercase}
+header .tag{font-size:12px;color:#dce4ff;border:1px solid #ffffff44;padding:8px 12px;border-radius:30px}
+main{max-width:1160px;margin:28px auto;padding:0 18px 50px}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 10px 28px #192a5510;margin-bottom:18px}
+.hero{background:linear-gradient(120deg,#fff,#edf2ff);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.hero h2{font-size:clamp(24px,4vw,36px);margin:0 0 8px}.hero p{color:var(--muted);margin:0;line-height:1.6}.pill{display:inline-block;padding:7px 11px;background:#e8edff;color:#2849b1;border-radius:30px;font-size:12px;font-weight:700;margin-bottom:12px}
+h2,h3{margin-top:0}.muted{color:var(--muted)}.small{font-size:12px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.btn{border:0;border-radius:10px;padding:11px 15px;background:var(--blue);color:white;font-weight:700;cursor:pointer}.btn:hover{filter:brightness(.94)}.btn.secondary{background:#e9edfa;color:#243b82}.btn.danger{background:#fff0f1;color:#a82b3d}.btn:disabled{opacity:.5;cursor:not-allowed}
+input,select,textarea{width:100%;border:1px solid #dce2ef;border-radius:10px;padding:12px;font:inherit;background:white;color:var(--ink);margin:6px 0 12px}label{font-size:13px;font-weight:700}.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.subject{border:1px solid var(--line);border-radius:15px;background:#fff;padding:18px;text-align:left;cursor:pointer;transition:.15s}.subject:hover{border-color:#9aabed;transform:translateY(-2px);box-shadow:0 8px 20px #243b8212}.subject .icon{font-size:26px}.subject h3{margin:10px 0 5px}.subject p{margin:0;color:var(--muted);font-size:13px}
+.hidden{display:none!important}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}.tabs button{width:auto}.notice{padding:12px 14px;border-radius:10px;background:#edf4ff;color:#24428c;font-size:13px;line-height:1.5}.success{background:#eaf8f1;color:#126746}.error{background:#fff0f1;color:#a82b3d}
+.listitem{padding:14px 0;border-bottom:1px solid var(--line)}.listitem:last-child{border-bottom:0}.question{padding:15px;background:#f8f9fd;border:1px solid var(--line);border-radius:12px;margin:12px 0}.choice{display:flex;align-items:center;gap:8px;font-weight:400;margin:8px 0}.choice input{width:auto;margin:0}.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.stat{background:#f5f7ff;padding:16px;border-radius:13px}.stat strong{display:block;font-size:25px;color:#2446b0}.stat span{font-size:12px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:560px}th,td{text-align:left;padding:11px;border-bottom:1px solid var(--line)}th{background:#f5f7fc}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px}
+footer{text-align:center;color:#8992a8;font-size:12px;padding:20px}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#17213c;color:#fff;padding:12px 18px;border-radius:10px;box-shadow:0 8px 24px #0003;z-index:20;max-width:90%;display:none}
+@media(max-width:600px){header{padding:18px}.panel{padding:16px}main{margin-top:16px}.hero{align-items:flex-start}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="crest">SJ</div><div><h1>St. Johns CBSE School</h1><p>Student Learning Portal</p></div></div>
+  <div class="tag">LEARN • PRACTISE • ACHIEVE</div>
+</header>
+<main>
+  <section id="authView">
+    <div class="panel hero">
+      <div><span class="pill">WELCOME TO YOUR LEARNING SPACE</span><h2>Learn something brilliant today.</h2><p>Access lessons, practise with quizzes and track your learning progress from any device.</p></div>
+      <div class="notice">Your progress is saved to your school's Firebase database after the project is configured.</div>
+    </div>
+    <div class="panel">
+      <div class="tabs"><button class="btn" id="loginTab">Sign in</button><button class="btn secondary" id="registerTab">Create student account</button></div>
+      <form id="authForm">
+        <div id="nameField" class="hidden"><label for="fullName">Full name</label><input id="fullName" autocomplete="name" placeholder="Enter your full name"></div>
+        <label for="email">Email address</label><input id="email" type="email" autocomplete="email" required placeholder="student@example.com">
+        <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" minlength="6" required placeholder="At least 6 characters">
+        <div id="classField" class="hidden"><label for="studentClass">Class / Grade</label><input id="studentClass" placeholder="Example: Grade 8"></div>
+        <button class="btn" id="authSubmit" type="submit">Sign in</button>
+      </form>
+      <p id="authMessage" class="small muted" aria-live="polite">Use the account created for you by your school.</p>
+      <div class="notice">For safety, account creation is for student accounts only. Teacher and administrator access must be granted by the school's trusted Firebase administrator.</div>
+    </div>
+  </section>
+
+  <section id="appView" class="hidden">
+    <div class="panel hero">
+      <div><span class="pill" id="roleBadge">STUDENT PORTAL</span><h2 id="welcome">Welcome!</h2><p id="userMeta" class="muted"></p></div>
+      <div class="row" style="max-width:320px"><button class="btn secondary" id="refreshBtn">Refresh</button><button class="btn danger" id="logoutBtn">Sign out</button></div>
+    </div>
+    <div id="studentArea">
+      <div class="panel">
+        <h2>Your subjects</h2><p class="muted">Choose a subject to open its lesson and practice quiz.</p>
+        <div class="grid" id="subjectGrid"></div>
+      </div>
+      <div class="panel">
+        <h2>Your learning summary</h2>
+        <div class="statgrid"><div class="stat"><strong id="attemptCount">0</strong><span>QUIZZES COMPLETED</span></div><div class="stat"><strong id="averageScore">—</strong><span>AVERAGE SCORE</span></div><div class="stat"><strong id="attendanceCount">0</strong><span>PORTAL LOGIN DAYS</span></div></div>
+        <div id="recentScores" class="small muted" style="margin-top:14px">Your quiz results will appear here.</div>
+      </div>
+    </div>
+    <div id="adminArea" class="hidden">
+      <div class="panel"><h2>Administrator dashboard</h2><p class="muted">School records overview. Only accounts with a trusted Firebase admin claim can access this area.</p>
+        <div class="statgrid"><div class="stat"><strong id="adminStudents">—</strong><span>STUDENT PROFILES</span></div><div class="stat"><strong id="adminAttendance">—</strong><span>LOGIN RECORDS</span></div><div class="stat"><strong id="adminResults">—</strong><span>QUIZ RESULTS</span></div></div>
+      </div>
+      <div class="panel"><div class="row"><h2 style="margin:0">Attendance records</h2><button class="btn secondary" id="attendanceCsv">Export attendance CSV</button></div><div class="tablewrap"><table><thead><tr><th>Student UID</th><th>Date</th><th>Login time</th></tr></thead><tbody id="attendanceRows"></tbody></table></div></div>
+      <div class="panel"><div class="row"><h2 style="margin:0">Quiz marks</h2><button class="btn secondary" id="marksCsv">Export marks CSV</button></div><div class="tablewrap"><table><thead><tr><th>Student UID</th><th>Subject</th><th>Score</th><th>Percent</th><th>Date</th></tr></thead><tbody id="marksRows"></tbody></table></div></div>
+    </div>
+  </section>
+
+  <section id="lessonView" class="hidden">
+    <div class="panel"><button class="btn secondary" id="backSubjects">← Back to subjects</button><span class="pill" id="lessonPill">SUBJECT</span><h2 id="lessonTitle"></h2><div id="lessonBody" style="line-height:1.8"></div><div class="notice">Read the lesson, then try the observation quiz. Your result is saved to your account.</div><button class="btn" id="startQuiz">Start observation quiz</button></div>
+  </section>
+  <section id="quizView" class="hidden">
+    <div class="panel"><button class="btn secondary" id="backLesson">← Back to lesson</button><h2 id="quizTitle">Observation quiz</h2><p class="muted">Choose one answer for each question.</p><form id="quizForm"><div id="quizQuestions"></div><button class="btn" type="submit">Submit answers</button></form><div id="quizResult" class="notice hidden" style="margin-top:15px"></div></div>
+  </section>
+</main>
+<footer>St. Johns CBSE School • Learning Portal • Please keep your login details private.</footer>
+<div id="toast" role="status"></div>
+
+<!-- Firebase configuration: replace the four placeholder values with your Firebase Web App config. -->
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyABCZA2xZH4_JBCqj9eBuHCElQvflLZHSg",
+  authDomain: "school-website-fddac.firebaseapp.com",
+  projectId: "school-website-fddac",
+  appId: "1:905661442365:web:97f3ec6f15dda9862ebd54"
+};
+</script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, getIdTokenResult } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, doc, setDoc, getDoc, collection, addDoc, getDocs, query, where, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const $ = id => document.getElementById(id);
+const subjects = [
+ {id:"english",name:"English",icon:"📘",desc:"Reading, writing and communication",lesson:"English helps us communicate clearly. Reading develops understanding, writing organises ideas, and speaking helps us share thoughts. Observe how language is used in stories, conversations and everyday life.",questions:[["Which word is a noun?",["Quickly","School","Run"],1],["Which one is a vowel?",["B","E","T"],1],["A sentence usually begins with a…",["Capital letter","Comma","Full stop"],0]]},
+ {id:"maths",name:"Maths",icon:"➗",desc:"Numbers, patterns and problem solving",lesson:"Mathematics helps us describe patterns and solve problems. Addition combines quantities, subtraction finds differences, multiplication represents equal groups, and division shares quantities equally. Show your working when solving problems.",questions:[["What is 15 + 7?",["20","22","23"],1],["What is 8 × 4?",["24","32","36"],1],["Half of 50 is…",["20","25","30"],1]]},
+ {id:"science",name:"Science",icon:"🔬",desc:"Explore living and non-living things",lesson:"Science is the study of the natural world through observation and experiments. Plants need sunlight, water and air to grow. Matter exists in different states, and energy makes changes possible. Ask questions and record what you observe.",questions:[["Which part of a plant absorbs water?",["Root","Flower","Fruit"],0],["Which is a state of matter?",["Sound","Liquid","Light"],1],["Earth is a…",["Star","Planet","Comet"],1]]},
+ {id:"social",name:"Social Science",icon:"🌍",desc:"History, geography and society",lesson:"Social Science helps us understand people, places and communities. History studies the past, geography studies places and environments, and civics explains citizenship and public institutions. Maps, timelines and reliable sources help us learn.",questions:[["Which tool represents places on Earth?",["Map","Thermometer","Clock"],0],["History is the study of…",["The past","Only plants","Weather only"],0],["A citizen is a member of a…",["Community or country","Planet only","Mountain"],0]]},
+ {id:"tamil",name:"Tamil",icon:"அ",desc:"தமிழ் மொழி, இலக்கியம் மற்றும் இலக்கணம்",lesson:"தமிழ் ஒரு செம்மொழியாகும். தமிழ் இலக்கியம், இலக்கணம், கவிதை மற்றும் உரைநடை ஆகியவை மொழியின் சிறப்பை எடுத்துக்காட்டுகின்றன. தெளிவாக வாசித்தல், சரியாக எழுதுதல் மற்றும் பொருளைப் புரிந்துகொள்ளுதல் மொழித்திறனை வளர்க்கும்.",questions:[["தமிழ் ஒரு ______ மொழி.",["செம்மொழி","வெளிநாட்டு","கணினி"],0],["உயிரெழுத்துகள் எத்தனை?",["10","12","18"],1],["திருக்குறளை இயற்றியவர் யார்?",["கம்பர்","திருவள்ளுவர்","ஔவையார்"],1]]},
+ {id:"computer",name:"Computer Science",icon:"💻",desc:"Digital skills and computing basics",lesson:"A computer accepts input, processes information and produces output. Hardware refers to physical components, while software contains instructions. Use technology responsibly: protect passwords, respect privacy and check information before sharing.",questions:[["CPU stands for…",["Central Processing Unit","Computer Power Utility","Central Program User"],0],["Which is an input device?",["Monitor","Keyboard","Speaker"],1],["A strong password should be…",["Easy for everyone to guess","Shared publicly","Private and hard to guess"],2]]}
+];
+
+let app,auth,db,currentUser=null,isAdmin=false,isTeacher=false,mode="login",activeSubject=null,adminAttendanceData=[],adminMarksData=[];
+const show=(id)=>$(id).classList.remove("hidden"),hide=(id)=>$(id).classList.add("hidden");
+function toast(msg){$("toast").textContent=msg;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",3200)}
+function setAuthMode(next){mode=next;$("loginTab").className=next==="login"?"btn":"btn secondary";$("registerTab").className=next==="register"?"btn":"btn secondary";$("nameField").classList.toggle("hidden",next!=="register");$("classField").classList.toggle("hidden",next!=="register");$("authSubmit").textContent=next==="login"?"Sign in":"Create student account";$("authMessage").textContent=next==="login"?"Sign in with your school account.":"Create a student account using your own email address."}
+$("loginTab").onclick=()=>setAuthMode("login");$("registerTab").onclick=()=>setAuthMode("register");
+function configReady(){return firebaseConfig.apiKey!=="PASTE_API_KEY"&&firebaseConfig.authDomain!=="PASTE_AUTH_DOMAIN"&&firebaseConfig.projectId!=="PASTE_PROJECT_ID"&&firebaseConfig.appId!=="PASTE_APP_ID"}
+if(!configReady()){ $("authMessage").innerHTML='Firebase is not configured yet. Open <b>index.html</b> in Notepad and replace the four Firebase values near the bottom of the file.'; $("authSubmit").disabled=true; }
+else{
+ try{app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app);
+ onAuthStateChanged(auth,async user=>{if(user){currentUser=user;await enterPortal(user)}else{currentUser=null;isAdmin=false;isTeacher=false;hide("appView");hide("lessonView");hide("quizView");show("authView")}});
+ }catch(e){$("authMessage").textContent="Firebase setup error: "+e.message}
+}
+$("authForm").addEventListener("submit",async e=>{e.preventDefault();if(!auth)return;const email=$("email").value.trim(),password=$("password").value;try{$("authSubmit").disabled=true;if(mode==="register"){const name=$("fullName").value.trim(),studentClass=$("studentClass").value.trim();if(!name||!studentClass)throw new Error("Enter your name and class.");const cred=await createUserWithEmailAndPassword(auth,email,password);await setDoc(doc(db,"profiles",cred.user.uid),{uid:cred.user.uid,name,studentClass,email,role:"student",createdAt:serverTimestamp()});}else{await signInWithEmailAndPassword(auth,email,password)}}catch(err){$("authMessage").textContent=humanError(err)}finally{$("authSubmit").disabled=false}});
+function humanError(e){const map={"auth/invalid-credential":"Email or password is incorrect.","auth/email-already-in-use":"This email already has an account.","auth/weak-password":"Use a password with at least 6 characters.","auth/invalid-email":"Enter a valid email address.","auth/too-many-requests":"Too many attempts. Try again later."};return map[e.code]||e.message||"Something went wrong."}
+async function enterPortal(user){try{const token=await getIdTokenResult(user,true);isAdmin=token.claims.admin===true;isTeacher=token.claims.teacher===true;const profileSnap=await getDoc(doc(db,"profiles",user.uid));const profile=profileSnap.exists()?profileSnap.data():{};hide("authView");hide("lessonView");hide("quizView");show("appView");$("welcome").textContent="Welcome, "+(profile.name||user.email||"Learner")+"!";$("userMeta").textContent=(profile.studentClass||"School portal")+" • "+user.email;$("roleBadge").textContent=isAdmin?"ADMIN DASHBOARD":isTeacher?"TEACHER PORTAL":"STUDENT PORTAL";$("studentArea").classList.toggle("hidden",isAdmin||isTeacher);$("adminArea").classList.toggle("hidden",!isAdmin);if(isAdmin){await loadAdmin()}else{await markLogin(user);renderSubjects();await loadStudentSummary(user)}}catch(e){toast("Could not load portal: "+e.message)}}
+async function markLogin(user){const date=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());const id=user.uid+"_"+date;const ref=doc(db,"attendance",id);if(!(await getDoc(ref)).exists())await setDoc(ref,{uid:user.uid,date,method:"successful_portal_login",createdAt:serverTimestamp()})}
+function renderSubjects(){$("subjectGrid").innerHTML="";subjects.forEach(s=>{const b=document.createElement("button");b.className="subject";b.innerHTML=`<div class="icon">${s.icon}</div><h3>${s.name}</h3><p>${s.desc}</p>`;b.onclick=()=>openSubject(s);$("subjectGrid").appendChild(b)})}
+function openSubject(s){activeSubject=s;hide("appView");hide("quizView");show("lessonView");$("lessonPill").textContent=s.name.toUpperCase();$("lessonTitle").textContent=s.name+" — Lesson 1";$("lessonBody").textContent=s.lesson}
+$("backSubjects").onclick=()=>{hide("lessonView");show("appView")};$("backLesson").onclick=()=>{hide("quizView");show("lessonView")};$("startQuiz").onclick=renderQuiz;
+function renderQuiz(){$("quizTitle").textContent=activeSubject.name+" Observation Quiz";$("quizQuestions").innerHTML="";$("quizResult").classList.add("hidden");activeSubject.questions.forEach((q,i)=>{const div=document.createElement("div");div.className="question";const title=document.createElement("strong");title.textContent=(i+1)+". "+q[0];div.appendChild(title);q[1].forEach((choice,j)=>{const label=document.createElement("label");label.className="choice";const input=document.createElement("input");input.type="radio";input.name="q"+i;input.value=j;input.required=true;label.append(input,document.createTextNode(choice));div.appendChild(label)});$("quizQuestions").appendChild(div)});hide("lessonView");show("quizView")}
+$("quizForm").onsubmit=async e=>{e.preventDefault();let score=0;activeSubject.questions.forEach((q,i)=>{const selected=document.querySelector(`input[name="q${i}"]:checked`);if(selected&&Number(selected.value)===q[2])score++});const total=activeSubject.questions.length,percent=Math.round(score/total*100);$("quizResult").textContent=`You scored ${score} out of ${total} (${percent}%). ${percent>=70?"Great work! Keep learning.":"Good effort. Review the lesson and try again."}`;$("quizResult").classList.remove("hidden");try{await addDoc(collection(db,"progress"),{uid:currentUser.uid,subject:activeSubject.name,score,total,percent,createdAt:serverTimestamp()});await loadStudentSummary(currentUser);toast("Your result was saved.")}catch(err){toast("Result could not be saved: "+err.message)}};
+async function loadStudentSummary(user){const [p,a]=await Promise.all([getDocs(query(collection(db,"progress"),where("uid","==",user.uid))),getDocs(query(collection(db,"attendance"),where("uid","==",user.uid)))]);const scores=p.docs.map(d=>d.data());$("attemptCount").textContent=scores.length;$("averageScore").textContent=scores.length?Math.round(scores.reduce((n,x)=>n+(x.percent||0),0)/scores.length)+"%":"—";$("attendanceCount").textContent=a.size;$("recentScores").textContent=scores.length?"Recent results: "+scores.slice(-5).reverse().map(x=>`${x.subject}: ${x.percent}%`).join(" • "):"Your quiz results will appear here."}
+async function loadAdmin(){const [p,a,m]=await Promise.all([getDocs(collection(db,"profiles")),getDocs(collection(db,"attendance")),getDocs(collection(db,"progress"))]);adminAttendanceData=a.docs.map(d=>d.data());adminMarksData=m.docs.map(d=>d.data());$("adminStudents").textContent=p.size;$("adminAttendance").textContent=a.size;$("adminResults").textContent=m.size;$("attendanceRows").innerHTML="";adminAttendanceData.sort((x,y)=>(y.date||"").localeCompare(x.date||"")).forEach(x=>{const tr=document.createElement("tr");[x.uid,x.date,x.createdAt?.toDate?.().toLocaleString()||"—"].forEach(v=>{const td=document.createElement("td");td.textContent=v||"";tr.appendChild(td)});$("attendanceRows").appendChild(tr)});$("marksRows").innerHTML="";adminMarksData.slice().reverse().forEach(x=>{const tr=document.createElement("tr");[x.uid,x.subject,`${x.score}/${x.total}`,`${x.percent}%`,x.createdAt?.toDate?.().toLocaleDateString()||"—"].forEach(v=>{const td=document.createElement("td");td.textContent=v??"";tr.appendChild(td)});$("marksRows").appendChild(tr)})}
+function csvDownload(filename,rows){const csv=rows.map(r=>r.map(v=>'"'+String(v??"").replaceAll('"','""')+'"').join(",")).join("\r\n");const blob=new Blob([csv],{type:"text/csv;charset=utf-8"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=filename;a.click();URL.revokeObjectURL(a.href)}
+$("attendanceCsv").onclick=()=>csvDownload("school-attendance.csv",[["Student UID","Date","Login timestamp"],...adminAttendanceData.map(x=>[x.uid,x.date,x.createdAt?.toDate?.().toISOString()||""])]);$("marksCsv").onclick=()=>csvDownload("school-marks.csv",[["Student UID","Subject","Score","Total","Percent","Date"],...adminMarksData.map(x=>[x.uid,x.subject,x.score,x.total,x.percent,x.createdAt?.toDate?.().toISOString()||""])]);
+$("refreshBtn").onclick=()=>currentUser&&enterPortal(currentUser);$("logoutBtn").onclick=()=>signOut(auth);
+</script>
+</body>
+</html>
